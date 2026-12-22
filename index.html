@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Agência Kurva</title>
+
+        <link rel="stylesheet" href="/styles/style.css" />
+    </head>
+
+    <body>
+        <main class="kurva-background">
+            <!-- FUNDO ANIMADO -->
+            <svg
+                class="wave-art"
+                viewBox="0 0 1440 900"
+                preserveAspectRatio="xMidYMid slice"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+            >
+                <defs>
+                    <!-- Gradiente das ondas -->
+                    <linearGradient
+                        id="greenWave"
+                        x1="0"
+                        y1="0"
+                        x2="0.8"
+                        y2="1"
+                    >
+                        <stop offset="0%" stop-color="#527F69" />
+                        <stop offset="45%" stop-color="#315C4C" />
+                        <stop offset="100%" stop-color="#092D21" />
+                    </linearGradient>
+
+                    <linearGradient id="greenWave2" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#46775F" />
+                        <stop offset="100%" stop-color="#0B3326" />
+                    </linearGradient>
+
+                    <!-- Gradiente terracota -->
+                    <linearGradient id="terracotta" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#A85E3F" />
+                        <stop offset="50%" stop-color="#D88A5D" />
+                        <stop offset="100%" stop-color="#C77B53" />
+                    </linearGradient>
+
+                    <!-- Sombras das ondas -->
+                    <filter
+                        id="waveShadow"
+                        x="-30%"
+                        y="-40%"
+                        width="160%"
+                        height="200%"
+                    >
+                        <feGaussianBlur
+                            in="SourceAlpha"
+                            stdDeviation="16"
+                            result="blur"
+                        />
+
+                        <feOffset in="blur" dx="0" dy="16" result="offset" />
+
+                        <feComponentTransfer in="offset" result="shadow">
+                            <feFuncA type="linear" slope="0.55" />
+                        </feComponentTransfer>
+
+                        <feMerge>
+                            <feMergeNode in="shadow" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+
+                    <!-- Sombra das linhas terracota -->
+                    <filter
+                        id="lineShadow"
+                        x="-20%"
+                        y="-100%"
+                        width="140%"
+                        height="300%"
+                    >
+                        <feGaussianBlur
+                            in="SourceAlpha"
+                            stdDeviation="5"
+                            result="blur"
+                        />
+
+                        <feOffset in="blur" dx="0" dy="4" result="offset" />
+
+                        <feMerge>
+                            <feMergeNode in="offset" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- ONDAS SUPERIORES -->
+
+                <g class="wave-top-back">
+                    <path
+                        d="
+            M -100 180
+            C 160 10, 370 30, 570 110
+            C 780 200, 980 160, 1150 50
+            C 1300 -30, 1450 -20, 1540 30
+            L 1540 250
+            C 1250 300, 1050 340, 850 290
+            C 600 220, 350 220, -100 370
+            Z
+          "
+                        fill="url(#greenWave2)"
+                        opacity="0.55"
+                        filter="url(#waveShadow)"
+                        transform="translate(0, -100)"
+                    />
+                </g>
+
+                <!-- ONDA SUPERIOR PRINCIPAL -->
+
+                <g class="wave-top">
+                    <!-- FORMA VERDE DA ONDA -->
+                    <path
+                        d="
+            M -100 180
+            C 160 10, 370 30, 570 110
+            C 780 200, 980 160, 1150 50
+            C 1300 -30, 1450 -20, 1540 30
+            L 1540 200
+            C 1300 170, 1120 280, 930 300
+            C 720 330, 600 230, 410 220
+            C 200 210, 70 290, -100 350
+            Z
+        "
+                        fill="url(#greenWave)"
+                        opacity="0.85"
+                        filter="url(#waveShadow)"
+                        transform="translate(0, -100)"
+                    />
+
+                    <!-- ÚNICA LINHA TERRACOTA SUPERIOR -->
+                    <path
+                        d="
+            M -100 80
+            C 160 -90, 370 -70, 570 10
+            C 780 100, 980 60, 1150 -50
+            C 1300 -130, 1450 -120, 1540 -70
+        "
+                        fill="none"
+                        stroke="url(#terracotta)"
+                        stroke-width="7"
+                        stroke-linecap="round"
+                        filter="url(#lineShadow)"
+                    />
+                </g>
+
+                <!-- ONDAS INFERIORES -->
+
+                <g class="wave-bottom-back">
+                    <path
+                        d="
+            M -100 760
+            C 120 570, 320 600, 520 690
+            C 760 800, 980 750, 1170 630
+            C 1330 540, 1450 550, 1540 590
+            L 1540 1000
+            L -100 1000
+            Z
+          "
+                        fill="url(#greenWave2)"
+                        opacity="0.55"
+                        filter="url(#waveShadow)"
+                    />
+                </g>
+
+                <!-- ONDA INFERIOR PRINCIPAL -->
+
+                <g class="wave-bottom">
+                    <path
+                        d="
+            M -100 760
+            C 120 570, 320 600, 520 690
+            C 760 800, 980 750, 1170 630
+            C 1330 540, 1450 550, 1540 590
+            L 1540 1000
+            L -100 1000
+            Z
+          "
+                        fill="url(#greenWave)"
+                        opacity="0.9"
+                        filter="url(#waveShadow)"
+                    />
+
+                    <!-- LINHA TERRACOTA SOBRE A ONDA -->
+
+                    <path
+                        d="
+            M -100 760
+            C 120 570, 320 600, 520 690
+            C 760 800, 980 750, 1170 630
+            C 1330 540, 1450 550, 1540 590
+          "
+                        fill="none"
+                        stroke="url(#terracotta)"
+                        stroke-width="7"
+                        stroke-linecap="round"
+                        filter="url(#lineShadow)"
+                    />
+                </g>
+            </svg>
+
+            <!-- CONTEÚDO DO SITE -->
+
+            <section class="content">
+                <img
+                    class="logo"
+                    src="/src/images/TextoKurvaPonto.png"
+                    alt=""
+                />
+                <p class="text-logo">Estratégia · Criatividade · Resultados</p>
+                <div class="line"></div>
+                <p class="description">
+                    Unimos estratégia, posicionamento e criatividade para
+                    construir uma presença digital com direção, consistência e
+                    propósito.
+                </p>
+                <div class="links">
+                    <a
+                        class="link"
+                        href="https://www.instagram.com/kurvaagencia/"
+                        >Conheça a Kurva
+                        <img src="/src/images/arrow_right.svg" alt="" />
+                    </a>
+                    <a class="link" href="#"
+                        >Projetos e resultados
+                        <img src="/src/images/arrow_right.svg" alt="" />
+                    </a>
+                    <a class="link" href="https://wa.me/message/W6HOROLDQDGVN1"
+                        >Vamos conversar
+                        <img src="/src/images/arrow_right.svg" alt="" />
+                    </a>
+                </div>
+                <div class="link-icons">
+                    <a href="https://www.instagram.com/kurvaagencia/">
+                        <img src="/src/images/instagram.svg" alt="" />
+                    </a>
+                </div>
+                <div class="line"></div>
+            </section>
+        </main>
+
+        <script src="src/app.js"></script>
+    </body>
+</html>
